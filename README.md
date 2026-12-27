@@ -2,6 +2,8 @@
 
 > Windows 桌面端《无畏契约》直播特工随机选人器：五种可视化随机玩法、轮次不重复、空格一键抽人、窗口置顶、离线可用。
 
+**下载安装包**：[VALORANT Agent Select v1.0.0（Windows x64）](https://github.com/MUXIIDEA/VALORANT-Agent-Select/releases/tag/v1.0.0)
+
 ---
 
 ## 1. 项目定位
