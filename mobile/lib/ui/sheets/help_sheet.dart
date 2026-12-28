@@ -90,9 +90,10 @@ class HelpSheet extends ConsumerWidget {
                 mode: PickMode.flip,
                 description: '洗好的卡阵背面朝上，点选一张翻开即为本局结果。',
               ),
-              const _ModeLine(
+              _ModeLine(
                 mode: PickMode.radar,
                 description: '雷达扫描一圈后锁定目标特工。',
+                ready: true,
               ),
             ],
           ),

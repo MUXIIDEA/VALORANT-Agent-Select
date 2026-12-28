@@ -132,6 +132,27 @@ void main() {
     expect(find.text('重置本轮？'), findsNothing);
   });
 
+  testWidgets('雷达锁定：扫描结束后锁定目标', (tester) async {
+    final container = await pump(tester);
+    container.read(sessionProvider.notifier).setMode(PickMode.radar);
+    await tester.pump();
+
+    await tester.tap(find.text('雷达锁定'));
+    await tester.pump();
+
+    for (var i = 0; i < 80 && container.read(pickProvider).busy; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    await tester.pumpAndSettle();
+    await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 80)));
+    await tester.pumpAndSettle();
+
+    final session = container.read(sessionProvider);
+    expect(session.usedIds, hasLength(1));
+    expect(session.history, hasLength(1));
+    expect(session.history.single.mode, PickMode.radar);
+  });
+
   testWidgets('未实现的模式显示占位', (tester) async {
     final container = await pump(tester);
 

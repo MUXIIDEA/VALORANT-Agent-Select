@@ -14,6 +14,7 @@ import 'sheets/help_sheet.dart';
 import 'sheets/history_sheet.dart';
 import 'sheets/pool_sheet.dart';
 import 'sheets/settings_sheet.dart';
+import 'stages/radar_lock.dart';
 import 'stages/spin_wheel.dart';
 import 'stages/stage_placeholder.dart';
 import 'stages/triple_lock.dart';
@@ -132,6 +133,7 @@ class _Stage extends ConsumerWidget {
       child: switch (mode) {
         PickMode.spin => const SpinWheel(),
         PickMode.triple => const TripleLock(),
+        PickMode.radar => const RadarLock(),
         _ => StagePlaceholder(mode: mode),
       },
     );
