@@ -2,7 +2,7 @@
 
 > Windows 桌面端《无畏契约》直播特工随机选人器：五种可视化随机玩法、轮次不重复、空格一键抽人、窗口置顶、离线可用。
 
-**下载安装包**：[VALORANT Agent Select v1.0.0（Windows x64）](https://github.com/MUXIIDEA/VALORANT-Agent-Select/releases/tag/v1.0.0)
+**下载安装包**：[VALORANT Agent Select v1.0.0（Windows x64）](https://github.com/MUXIIDEA/VALORANT-Agent-Select/releases/tag/v1.0.0) · [手机版 APK（Android）](https://github.com/MUXIIDEA/VALORANT-Agent-Select/blob/main/mobile/app-release.apk)
 
 ---
 
@@ -83,6 +83,9 @@ valorant-agent-picker/
 │        │  └─ modals/           # History / Pool / Help / Settings
 │        └─ styles/theme.css
 ├─ tests/                        # random / session / wheelMath 单元测试
+├─ mobile/                       # 手机版 Flutter 工程（见 mobile/README.md）
+│  ├─ app-release.apk            # 最新 Android 侧载安装包
+│  └─ lib/                       # 引擎 / 模型 / 状态 / 五种模式舞台
 ├─ electron.vite.config.ts
 ├─ electron-builder.yml
 ├─ package.json
@@ -209,6 +212,16 @@ Renderer (Vue 3 + Pinia)
 
 ---
 
-## 10. 许可证与声明
+## 10. 手机版（Flutter，Android）
+
+`mobile/` 是桌面版的移动端延伸，共享同一份特工数据与轮次池规则，五种模式（转盘 / 三连锁定 / 摇骰 / 翻卡 / 雷达锁定）全部实现；针对触屏重新设计交互，并加入触觉反馈与屏幕常亮。
+
+- 安装包：[`mobile/app-release.apk`](https://github.com/MUXIIDEA/VALORANT-Agent-Select/blob/main/mobile/app-release.apk)（debug 密钥签名，仅供侧载自用）
+- 环境、镜像、构建与素材同步见 [`mobile/README.md`](mobile/README.md)，需求说明见 [`VALORANT直播选人器_手机版Flutter需求报告.md`](VALORANT直播选人器_手机版Flutter需求报告.md)。
+- 手机端无法在游戏之上悬浮，定位为「第二屏 / 分屏 / 房管配置 / 自用」；零运行时权限、100% 离线。
+
+---
+
+## 11. 许可证与声明
 
 项目代码采用 MIT 许可；**游戏素材（头像、立绘、标识）版权归 Riot Games / 腾讯所有，不包含在代码许可范围内**，仅供个人学习与直播自用参考。本项目为独立工具，与 Riot Games 无任何官方关联。
