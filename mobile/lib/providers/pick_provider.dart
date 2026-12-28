@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../engine/audio.dart';
@@ -24,14 +26,44 @@ class PickUiState {
 /// - 动画结束后由模式组件调用 `finish()` 统一收尾（写历史、标记已用、刷新剩余与局数）。
 class PickController extends Notifier<PickUiState> {
   int _seq = 0;
+  Timer? _watchdog;
+
+  /// 看门狗时长：必须大于最长的合法动画（转盘 3.2s + 锁定 0.2s）。
+  /// 测试里可以临时调小以加快用例。
+  static Duration watchdogTimeout = const Duration(seconds: 6);
 
   @override
-  PickUiState build() => PickUiState.idle;
+  PickUiState build() {
+    ref.onDispose(() => _watchdog?.cancel());
+    return PickUiState.idle;
+  }
 
   void _warn(String text) {
     ref.read(toastProvider.notifier).show(text, kind: ToastKind.warn);
     sfx.deny();
     Haptics.error();
+  }
+
+  /// 兜底：舞台组件在动画途中被销毁（例如旋转屏幕导致布局重建）时，
+  /// 不会再有人调用 `finish()` / `abort()`，busy 会永久卡死。
+  /// 超时后自动中止本次抽人（不写记录），保证界面可继续使用。
+  void _armWatchdog(int seq) {
+    _watchdog?.cancel();
+    _watchdog = Timer(watchdogTimeout, () {
+      try {
+        final pending = state.pending;
+        if (pending != null && pending.seq == seq) {
+          abort('动画被中断，本次抽人已取消');
+        }
+      } catch (_) {
+        // 容器已销毁：忽略
+      }
+    });
+  }
+
+  void _disarmWatchdog() {
+    _watchdog?.cancel();
+    _watchdog = null;
   }
 
   /// 触发一次抽人。[agentId] 仅翻卡模式点选具体卡位时传入。
@@ -69,12 +101,14 @@ class PickController extends Notifier<PickUiState> {
         source: source,
       ),
     );
+    _armWatchdog(_seq);
   }
 
   /// 动画结束：统一收尾。
   void finish() {
     final pick = state.pending;
     if (pick == null) return;
+    _disarmWatchdog();
     try {
       ref.read(sessionProvider.notifier).commit(pick.targetId, pick.mode);
       sfx.win();
@@ -90,6 +124,7 @@ class PickController extends Notifier<PickUiState> {
 
   /// 动画异常中止（不产生记录）。
   void abort([String? reason]) {
+    _disarmWatchdog();
     state = PickUiState.idle;
     if (reason != null) {
       ref.read(toastProvider.notifier).show(reason, kind: ToastKind.warn);

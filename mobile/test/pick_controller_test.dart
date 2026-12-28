@@ -130,6 +130,24 @@ void main() {
     expect(container.read(sessionProvider).history, hasLength(2));
   });
 
+  test('看门狗：无人收尾时自动中止，不写记录', () async {
+    final container = await makeContainer();
+    addTearDown(container.dispose);
+
+    final timeout = PickController.watchdogTimeout;
+    PickController.watchdogTimeout = const Duration(milliseconds: 60);
+    addTearDown(() => PickController.watchdogTimeout = timeout);
+
+    container.read(pickProvider.notifier).trigger(PickSource.button);
+    expect(container.read(pickProvider).busy, isTrue);
+
+    await Future<void>.delayed(const Duration(milliseconds: 200));
+
+    expect(container.read(pickProvider).busy, isFalse);
+    expect(container.read(sessionProvider).history, isEmpty);
+    expect(container.read(sessionProvider).usedIds, isEmpty);
+  });
+
   test('三连锁定：一次性取 3 个候选，最后一个即结果', () async {
     final container = await makeContainer();
     addTearDown(container.dispose);
