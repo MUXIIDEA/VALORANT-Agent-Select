@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 import 'dart:ui' as ui;
 
+import 'package:flutter/foundation.dart' show listEquals, setEquals;
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -304,6 +305,27 @@ class _HubButton extends StatelessWidget {
       ),
     );
   }
+}
+
+/// 转盘是否需要重绘。
+///
+/// 不能只比较数量：当启用池「内容」变化但数量不变时（例如禁用 A 的同时启用 B，
+/// 池子大小不变），`ids.length` / `used.length` 都不变，会导致 `shouldRepaint`
+/// 漏判，画面停留在旧扇区（配色 / 头像 / 名字都不刷新）。因此这里比较内容。
+bool wheelNeedsRepaint({
+  required String? oldHighlightId,
+  required String? newHighlightId,
+  required List<String> oldIds,
+  required List<String> newIds,
+  required Set<String> oldUsed,
+  required Set<String> newUsed,
+  required Map<String, ui.Image> oldImages,
+  required Map<String, ui.Image> newImages,
+}) {
+  return oldHighlightId != newHighlightId ||
+      !listEquals(oldIds, newIds) ||
+      !setEquals(oldUsed, newUsed) ||
+      !identical(oldImages, newImages);
 }
 
 /// 转盘绘制。几何参数与桌面版 `SpinWheel.vue` 的 `draw()` 一一对应。
@@ -634,9 +656,15 @@ class _WheelPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_WheelPainter oldDelegate) {
-    return oldDelegate.highlightId != highlightId ||
-        oldDelegate.ids.length != ids.length ||
-        oldDelegate.used.length != used.length ||
-        !identical(oldDelegate.images, images);
+    return wheelNeedsRepaint(
+      oldHighlightId: oldDelegate.highlightId,
+      newHighlightId: highlightId,
+      oldIds: oldDelegate.ids,
+      newIds: ids,
+      oldUsed: oldDelegate.used,
+      newUsed: used,
+      oldImages: oldDelegate.images,
+      newImages: images,
+    );
   }
 }
