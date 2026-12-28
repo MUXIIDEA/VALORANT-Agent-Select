@@ -86,9 +86,10 @@ class HelpSheet extends ConsumerWidget {
                 mode: PickMode.dice,
                 description: '掷骰子决定点数，点数映射到本轮池中的特工。',
               ),
-              const _ModeLine(
+              _ModeLine(
                 mode: PickMode.flip,
                 description: '洗好的卡阵背面朝上，点选一张翻开即为本局结果。',
+                ready: true,
               ),
               _ModeLine(
                 mode: PickMode.radar,

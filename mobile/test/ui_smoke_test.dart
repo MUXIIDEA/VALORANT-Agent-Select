@@ -153,6 +153,32 @@ void main() {
     expect(session.history.single.mode, PickMode.radar);
   });
 
+  testWidgets('翻卡选人：点选卡背翻开指定特工', (tester) async {
+    final container = await pump(tester);
+    container.read(sessionProvider.notifier).setMode(PickMode.flip);
+    await tester.pump();
+
+    final board = container.read(sessionProvider).flipBoard;
+    expect(board, hasLength(30));
+    expect(find.text('未翻开 30 / 30'), findsOneWidget);
+
+    final targetId = board.first;
+    await tester.tap(find.byKey(ValueKey<String>('card-$targetId')));
+    await tester.pump();
+
+    for (var i = 0; i < 40 && container.read(pickProvider).busy; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    await tester.pumpAndSettle();
+    await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 80)));
+    await tester.pumpAndSettle();
+
+    final session = container.read(sessionProvider);
+    expect(session.usedIds, <String>[targetId]);
+    expect(session.history.single.mode, PickMode.flip);
+    expect(find.text('未翻开 29 / 30'), findsOneWidget);
+  });
+
   testWidgets('未实现的模式显示占位', (tester) async {
     final container = await pump(tester);
 
