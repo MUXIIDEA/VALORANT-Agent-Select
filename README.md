@@ -2,7 +2,7 @@
 
 > Windows 桌面端《无畏契约》直播特工随机选人器：五种可视化随机玩法、轮次不重复、空格一键抽人、窗口置顶、离线可用。
 
-**下载安装包**：[VALORANT Agent Select v1.0.0（Windows x64）](https://github.com/MUXIIDEA/VALORANT-Agent-Select/releases/tag/v1.0.0) · [手机版 APK（Android）](https://github.com/MUXIIDEA/VALORANT-Agent-Select/blob/main/mobile/app-release.apk)
+**下载安装包**：[VALORANT Agent Select v1.0.0（Windows x64）](https://github.com/MUXIIDEA/VALORANT-Agent-Select/releases/tag/v1.0.0) · [手机版 v1.0.0 APK（Android）](https://github.com/MUXIIDEA/VALORANT-Agent-Select/releases/tag/v1.0.0-mobile)
 
 ---
 
@@ -216,7 +216,7 @@ Renderer (Vue 3 + Pinia)
 
 `mobile/` 是桌面版的移动端延伸，共享同一份特工数据与轮次池规则，五种模式（转盘 / 三连锁定 / 摇骰 / 翻卡 / 雷达锁定）全部实现；针对触屏重新设计交互，并加入触觉反馈与屏幕常亮。
 
-- 安装包：[`mobile/app-release.apk`](https://github.com/MUXIIDEA/VALORANT-Agent-Select/blob/main/mobile/app-release.apk)（debug 密钥签名，仅供侧载自用）
+- 安装包：[手机版 v1.0.0 Release 下载 APK](https://github.com/MUXIIDEA/VALORANT-Agent-Select/releases/download/v1.0.0-mobile/VALORANT-Agent-Select-mobile-v1.0.0.apk)（53.2 MB，debug 密钥签名，仅供侧载自用）；仓库内亦保留一份 [`mobile/app-release.apk`](https://github.com/MUXIIDEA/VALORANT-Agent-Select/blob/main/mobile/app-release.apk)
 - 环境、镜像、构建与素材同步见 [`mobile/README.md`](mobile/README.md)，需求说明见 [`VALORANT直播选人器_手机版Flutter需求报告.md`](VALORANT直播选人器_手机版Flutter需求报告.md)。
 - 手机端无法在游戏之上悬浮，定位为「第二屏 / 分屏 / 房管配置 / 自用」；零运行时权限、100% 离线。
 
