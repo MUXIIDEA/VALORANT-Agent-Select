@@ -1,0 +1,53 @@
+name: valorant_agent_picker_mobile
+description: "VALORANT 直播特工随机选人器（手机版）"
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.14.4
+
+dependencies:
+  flutter:
+    sdk: flutter
+  # Flutter 3.47 之后 Material 组件迁移到独立包（flutter/material.dart 已废弃）
+  material_ui: ^1.1.0
+  cupertino_icons: ^1.0.8
+
+  # 状态管理
+  flutter_riverpod: ^3.5.0
+  # 本地持久化（沿用桌面版 key：vap.session.v1 / vap.settings.v1）
+  shared_preferences: ^2.5.6
+  # 音效（assets/sfx 下由 scripts/make-sfx.py 离线合成）
+  audioplayers: ^6.8.1
+  # 屏幕常亮
+  wakelock_plus: ^1.8.2
+  # 摇一摇抽人（默认关闭）
+  sensors_plus: ^7.1.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    # 特工数据：由 scripts/sync-assets.py 从桌面版仓库同步
+    - assets/data/agents.json
+    - assets/avatars/
+    - assets/splashes/
+    - assets/sfx/
+
+  fonts:
+    # 数字字体（SIL OFL 1.1，许可证见 assets/fonts/OFL.txt）
+    # 中文字体使用系统字体，不打包（省约 10 MB）
+    - family: Rajdhani
+      fonts:
+        - asset: assets/fonts/Rajdhani_500Medium.ttf
+          weight: 500
+        - asset: assets/fonts/Rajdhani_600SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/Rajdhani_700Bold.ttf
+          weight: 700

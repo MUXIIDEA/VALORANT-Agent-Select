@@ -1,0 +1,548 @@
+{
+  "version": "2026.12",
+  "source": "https://valorant-api.com (Riot Games 官方公开素材)",
+  "roles": [
+    {
+      "id": "duelist",
+      "nameZh": "决斗",
+      "nameEn": "DUELIST"
+    },
+    {
+      "id": "initiator",
+      "nameZh": "先锋",
+      "nameEn": "INITIATOR"
+    },
+    {
+      "id": "controller",
+      "nameZh": "控场",
+      "nameEn": "CONTROLLER"
+    },
+    {
+      "id": "sentinel",
+      "nameZh": "哨卫",
+      "nameEn": "SENTINEL"
+    }
+  ],
+  "agents": [
+    {
+      "id": "gekko",
+      "nameZh": "盖可",
+      "nameEn": "GEKKO",
+      "role": "initiator",
+      "roleZh": "先锋",
+      "roleEn": "INITIATOR",
+      "avatar": "assets/avatars/gekko.png",
+      "splash": "assets/splashes/gekko.webp",
+      "accent": [
+        "#371c5c",
+        "#0f1923"
+      ],
+      "releaseDate": "1970-01-01",
+      "tags": [],
+      "description": "西海岸小伙“盖可”随身带着一群调皮捣蛋的小怪兽。这些小跟班们负责冲在战斗的最前方，给敌人制造各种麻烦。等到盖可追上来后，它们还能回到他身边，然后再次出击。"
+    },
+    {
+      "id": "fade",
+      "nameZh": "黑梦",
+      "nameEn": "FADE",
+      "role": "initiator",
+      "roleZh": "先锋",
+      "roleEn": "INITIATOR",
+      "avatar": "assets/avatars/fade.png",
+      "splash": "assets/splashes/fade.webp",
+      "accent": [
+        "#1d2846",
+        "#0f1923"
+      ],
+      "releaseDate": "1970-01-01",
+      "tags": [],
+      "description": "“黑梦”是来自小亚细亚地区的赏金猎人，她能够操纵纯粹的噩梦能量，揭开他人心底潜藏的恐惧和秘密。她会如梦魇般对敌人穷追不舍，然后在黑暗中将其摧毁殆尽。"
+    },
+    {
+      "id": "breach",
+      "nameZh": "铁臂",
+      "nameEn": "BREACH",
+      "role": "initiator",
+      "roleZh": "先锋",
+      "roleEn": "INITIATOR",
+      "avatar": "assets/avatars/breach.png",
+      "splash": "assets/splashes/breach.webp",
+      "accent": [
+        "#81331a",
+        "#0f1923"
+      ],
+      "releaseDate": "1970-01-01",
+      "tags": [],
+      "description": "生化改造人“铁臂”来自北欧波罗的海西岸，他能够使用定向爆破和动能冲击从敌阵中强行打开一条通道。他从来不跟敌人讲道理，火力和爆破就是硬道理。"
+    },
+    {
+      "id": "deadlock",
+      "nameZh": "钢锁",
+      "nameEn": "DEADLOCK",
+      "role": "sentinel",
+      "roleZh": "哨卫",
+      "roleEn": "SENTINEL",
+      "avatar": "assets/avatars/deadlock.png",
+      "splash": "assets/splashes/deadlock.webp",
+      "accent": [
+        "#425495",
+        "#0f1923"
+      ],
+      "releaseDate": "1970-01-01",
+      "tags": [],
+      "description": "来自北欧的特工“钢锁”配备着多种尖端纳米纤维武器，她擅长监听战场动态和阻碍对手移动。一旦敌人遭到锁定，将面对她凌厉无情的攻势并难逃一劫。"
+    },
+    {
+      "id": "tejo",
+      "nameZh": "钛狐",
+      "nameEn": "TEJO",
+      "role": "initiator",
+      "roleZh": "先锋",
+      "roleEn": "INITIATOR",
+      "avatar": "assets/avatars/tejo.png",
+      "splash": "assets/splashes/tejo.webp",
+      "accent": [
+        "#80451b",
+        "#0f1923"
+      ],
+      "releaseDate": "2025-01-08",
+      "tags": [
+        "new"
+      ],
+      "description": "“钛狐”是来自南美洲的资深情报顾问。他的弹道制导系统可以向敌人施压，迫使其做出选择——要么放弃阵地，要么放弃生命。受到精准打击后，对手往往会失去平衡，被他轻易击败。"
+    },
+    {
+      "id": "raze",
+      "nameZh": "雷兹",
+      "nameEn": "RAZE",
+      "role": "duelist",
+      "roleZh": "决斗",
+      "roleEn": "DUELIST",
+      "avatar": "assets/avatars/raze.png",
+      "splash": "assets/splashes/raze.webp",
+      "accent": [
+        "#742e1e",
+        "#0f1923"
+      ],
+      "releaseDate": "1970-01-01",
+      "tags": [],
+      "description": "“雷兹”来自亚马逊平原。她轰轰烈烈的性情就跟她手中的武器一样火爆，作战风格也是简单粗暴、爆发力十足。无论是攻坚战还是狭小空间的遭遇战，都是她的拿手好戏。"
+    },
+    {
+      "id": "chamber",
+      "nameZh": "尚勃勒",
+      "nameEn": "CHAMBER",
+      "role": "sentinel",
+      "roleZh": "哨卫",
+      "roleEn": "SENTINEL",
+      "avatar": "assets/avatars/chamber.png",
+      "splash": "assets/splashes/chamber.webp",
+      "accent": [
+        "#20435b",
+        "#0f1923"
+      ],
+      "releaseDate": "1970-01-01",
+      "tags": [],
+      "description": "穿着考究、装备精良的西欧武器设计师“尚勃勒”非常擅长防守阵线。他会利用强大的自制武器从远处逼退妄图进犯的敌人，同时也会为自己的撤退和转移准备体面的应急方案。"
+    },
+    {
+      "id": "kayo",
+      "nameZh": "K/O",
+      "nameEn": "KAY/O",
+      "role": "initiator",
+      "roleZh": "先锋",
+      "roleEn": "INITIATOR",
+      "avatar": "assets/avatars/kayo.png",
+      "splash": "assets/splashes/kayo.webp",
+      "accent": [
+        "#1c2a69",
+        "#0f1923"
+      ],
+      "releaseDate": "1970-01-01",
+      "tags": [],
+      "description": "K/O是一台战争机器，他被制造出来只有一个目的：消灭源能者。他的能力可以【压制】敌人的技能，为自己与队友制造战术优势。"
+    },
+    {
+      "id": "skye",
+      "nameZh": "斯凯",
+      "nameEn": "SKYE",
+      "role": "initiator",
+      "roleZh": "先锋",
+      "roleEn": "INITIATOR",
+      "avatar": "assets/avatars/skye.png",
+      "splash": "assets/splashes/skye.webp",
+      "accent": [
+        "#436a51",
+        "#0f1923"
+      ],
+      "releaseDate": "1970-01-01",
+      "tags": [],
+      "description": "“斯凯”来自大洋洲，带着宠物风风火火地穿越敌人领地是她的标志风格。她不仅可以用她的造物牵制敌人，还能治疗队友，是小队中攻守兼备的一员。"
+    },
+    {
+      "id": "cypher",
+      "nameZh": "零",
+      "nameEn": "CYPHER",
+      "role": "sentinel",
+      "roleZh": "哨卫",
+      "roleEn": "SENTINEL",
+      "avatar": "assets/avatars/cypher.png",
+      "splash": "assets/splashes/cypher.webp",
+      "accent": [
+        "#2f5078",
+        "#0f1923"
+      ],
+      "releaseDate": "1970-01-01",
+      "tags": [],
+      "description": "情报贩子“零”来自直布罗陀海峡南岸，他堪比人形情报网络，紧密地监视着敌人的一举一动。在他的眼皮底下没有秘密，也没有人能瞒天过海。"
+    },
+    {
+      "id": "sova",
+      "nameZh": "猎枭",
+      "nameEn": "SOVA",
+      "role": "initiator",
+      "roleZh": "先锋",
+      "roleEn": "INITIATOR",
+      "avatar": "assets/avatars/sova.png",
+      "splash": "assets/splashes/sova.webp",
+      "accent": [
+        "#355285",
+        "#0f1923"
+      ],
+      "releaseDate": "1970-01-01",
+      "tags": [],
+      "description": "”猎枭“生长于终年严寒的北方冻原。他能够精准而高效地追踪、锁定和歼灭敌人。凭借一把特制战弓和无与伦比的侦察能力，他能让猎物无所遁形、无处可逃。"
+    },
+    {
+      "id": "miks",
+      "nameZh": "迷核",
+      "nameEn": "MIKS",
+      "role": "controller",
+      "roleZh": "控场",
+      "roleEn": "CONTROLLER",
+      "avatar": "assets/avatars/miks.png",
+      "splash": "assets/splashes/miks.webp",
+      "accent": [
+        "#462b75",
+        "#0f1923"
+      ],
+      "releaseDate": "2026-03-18",
+      "tags": [
+        "new"
+      ],
+      "description": "来自欧洲中南部的“迷核”能够操控纯粹的声波能量。凭借极具感染力的激情和独特的音波力量，他率领全队协同作战，定下战场的主导节奏。"
+    },
+    {
+      "id": "killjoy",
+      "nameZh": "奇乐",
+      "nameEn": "KILLJOY",
+      "role": "sentinel",
+      "roleZh": "哨卫",
+      "roleEn": "SENTINEL",
+      "avatar": "assets/avatars/killjoy.png",
+      "splash": "assets/splashes/killjoy.webp",
+      "accent": [
+        "#522162",
+        "#0f1923"
+      ],
+      "releaseDate": "1970-01-01",
+      "tags": [],
+      "description": "“奇乐”是来自莱茵河畔的天才发明家，她擅长使用陷阱、炮台和地雷来控制和防守战场上的关键位置。敌人若是不懂知难而退，便会发现这些装置个头虽小，制造的麻烦却很大。"
+    },
+    {
+      "id": "harbor",
+      "nameZh": "海神",
+      "nameEn": "HARBOR",
+      "role": "controller",
+      "roleZh": "控场",
+      "roleEn": "CONTROLLER",
+      "avatar": "assets/avatars/harbor.png",
+      "splash": "assets/splashes/harbor.webp",
+      "accent": [
+        "#275146",
+        "#0f1923"
+      ],
+      "releaseDate": "1970-01-01",
+      "tags": [],
+      "description": "“海神”来自印度洋沿岸，借助古代科技的力量，他能够灵活地控制水的形态，释放出激流和巨浪来保护队友或击溃敌人。"
+    },
+    {
+      "id": "vyse",
+      "nameZh": "维斯",
+      "nameEn": "VYSE",
+      "role": "sentinel",
+      "roleZh": "哨卫",
+      "roleEn": "SENTINEL",
+      "avatar": "assets/avatars/vyse.png",
+      "splash": "assets/splashes/vyse.webp",
+      "accent": [
+        "#492280",
+        "#0f1923"
+      ],
+      "releaseDate": "1970-01-01",
+      "tags": [],
+      "description": "“维斯”是一位高智商金属能力者。她能自由操纵液态金属的形态，为敌人设下重重陷阱和障碍，甚至解除他们的武装。敌人与她对抗，就像在与整个战场为敌。"
+    },
+    {
+      "id": "viper",
+      "nameZh": "蝰蛇",
+      "nameEn": "VIPER",
+      "role": "controller",
+      "roleZh": "控场",
+      "roleEn": "CONTROLLER",
+      "avatar": "assets/avatars/viper.png",
+      "splash": "assets/splashes/viper.webp",
+      "accent": [
+        "#1a5f46",
+        "#0f1923"
+      ],
+      "releaseDate": "1970-01-01",
+      "tags": [],
+      "description": "“蝰蛇”是一位来自美洲大陆的化学家，擅长部署毒性化学装置来控制战场并削弱敌人的视野。即便猎物没倒在她的毒素之下，她也会利用心理战将其击溃。"
+    },
+    {
+      "id": "hush",
+      "nameZh": "遐思",
+      "nameEn": "HUSH",
+      "role": "duelist",
+      "roleZh": "决斗",
+      "roleEn": "DUELIST",
+      "avatar": "assets/avatars/hush.png",
+      "splash": "assets/splashes/hush.webp",
+      "accent": [
+        "#3d2c44",
+        "#0f1923"
+      ],
+      "releaseDate": "2026-10-27",
+      "tags": [
+        "new"
+      ],
+      "description": "来自岭南的特工“遐思”身怀念力异能，专长于处理异常事务。她的战斗风格极具技巧性和想象力，能让战术道具在半空中转向，对敌方小队造成干扰或迫使其移动，甚至能让对手悬空而失去抵抗能力。"
+    },
+    {
+      "id": "phoenix",
+      "nameZh": "不死鸟",
+      "nameEn": "PHOENIX",
+      "role": "duelist",
+      "roleZh": "决斗",
+      "roleEn": "DUELIST",
+      "avatar": "assets/avatars/phoenix.png",
+      "splash": "assets/splashes/phoenix.webp",
+      "accent": [
+        "#74321c",
+        "#0f1923"
+      ],
+      "releaseDate": "1970-01-01",
+      "tags": [],
+      "description": "来自不列颠群岛的“不死鸟”举手投足中无处不洋溢着大牌明星风范，他就像一团耀眼的烈焰，动辄燃遍全场。对他来说，有没有后援不重要，冲锋陷阵时的派头更重要。"
+    },
+    {
+      "id": "veto",
+      "nameZh": "禁灭",
+      "nameEn": "VETO",
+      "role": "sentinel",
+      "roleZh": "哨卫",
+      "roleEn": "SENTINEL",
+      "avatar": "assets/avatars/veto.png",
+      "splash": "assets/splashes/veto.webp",
+      "accent": [
+        "#1a5d65",
+        "#0f1923"
+      ],
+      "releaseDate": "2025-10-07",
+      "tags": [
+        "new"
+      ],
+      "description": "来自西非的“禁灭”是一名压制型英雄，因基因突变获得了超凡力量。禁灭打破了既有的战斗规则，无论敌人使出怎样的手段和科技，在他面前都形同虚设。禁灭出现在战场上时，只有枪法才是你唯一的保障。"
+    },
+    {
+      "id": "astra",
+      "nameZh": "星礈",
+      "nameEn": "ASTRA",
+      "role": "controller",
+      "roleZh": "控场",
+      "roleEn": "CONTROLLER",
+      "avatar": "assets/avatars/astra.png",
+      "splash": "assets/splashes/astra.webp",
+      "accent": [
+        "#26146c",
+        "#0f1923"
+      ],
+      "releaseDate": "1970-01-01",
+      "tags": [],
+      "description": "来自非洲大陆的“星礈”可以操控宇宙能量来重塑战场。她可以进入星界形态，以超脱凡界的战略眼光洞悉战场，抢在敌人行动之前便占得先机。"
+    },
+    {
+      "id": "brimstone",
+      "nameZh": "炼狱",
+      "nameEn": "BRIMSTONE",
+      "role": "controller",
+      "roleZh": "控场",
+      "roleEn": "CONTROLLER",
+      "avatar": "assets/avatars/brimstone.png",
+      "splash": "assets/splashes/brimstone.webp",
+      "accent": [
+        "#363c4f",
+        "#0f1923"
+      ],
+      "releaseDate": "1970-01-01",
+      "tags": [],
+      "description": "“炼狱”来自美洲大陆，他能使用各种轨道武器来为团队提供精确支援和创造战术优势，是前线指挥官的不二人选。"
+    },
+    {
+      "id": "iso",
+      "nameZh": "壹决",
+      "nameEn": "ISO",
+      "role": "duelist",
+      "roleZh": "决斗",
+      "roleEn": "DUELIST",
+      "avatar": "assets/avatars/iso.png",
+      "splash": "assets/splashes/iso.webp",
+      "accent": [
+        "#30336e",
+        "#0f1923"
+      ],
+      "releaseDate": "1970-01-01",
+      "tags": [],
+      "description": "“壹决”是华夏文明的后裔。他是枪斗的艺术家，战斗时仿佛沉浸在自我的心流中，将对手的抵抗悉数瓦解。他还能重构环境中的能量来阻挡子弹。战斗中的他时刻保持专注，并渴望与强敌一决高下。"
+    },
+    {
+      "id": "clove",
+      "nameZh": "暮蝶",
+      "nameEn": "CLOVE",
+      "role": "controller",
+      "roleZh": "控场",
+      "roleEn": "CONTROLLER",
+      "avatar": "assets/avatars/clove.png",
+      "splash": "assets/splashes/clove.webp",
+      "accent": [
+        "#4b1d80",
+        "#0f1923"
+      ],
+      "releaseDate": "1970-01-01",
+      "tags": [],
+      "description": "来自不列颠群岛北部的“暮蝶”擅长用自己的招牌恶作剧来捉弄敌人。即便在被击败后，这位年轻的永生者也能继续干扰敌人，甚至出其不意地返场再战。"
+    },
+    {
+      "id": "neon",
+      "nameZh": "霓虹",
+      "nameEn": "NEON",
+      "role": "duelist",
+      "roleZh": "决斗",
+      "roleEn": "DUELIST",
+      "avatar": "assets/avatars/neon.png",
+      "splash": "assets/splashes/neon.webp",
+      "accent": [
+        "#413476",
+        "#0f1923"
+      ],
+      "releaseDate": "1970-01-01",
+      "tags": [],
+      "description": "来自西太平洋群岛的“霓虹”拥有惊人的速度，可以在运动中产生和释放生物电能量。她擅长利用快速机动，以闪电般的效率把敌人打得措手不及。"
+    },
+    {
+      "id": "yoru",
+      "nameZh": "夜露",
+      "nameEn": "YORU",
+      "role": "duelist",
+      "roleZh": "决斗",
+      "roleEn": "DUELIST",
+      "avatar": "assets/avatars/yoru.png",
+      "splash": "assets/splashes/yoru.webp",
+      "accent": [
+        "#222b67",
+        "#0f1923"
+      ],
+      "releaseDate": "1970-01-01",
+      "tags": [],
+      "description": "来自东亚的“夜露”能够直接撕裂现实空间，无声无息地渗透敌人的防线。他在战斗中喜欢虚实结合，在敌人尚未猜到他的位置时发动突然袭击。"
+    },
+    {
+      "id": "waylay",
+      "nameZh": "幻棱",
+      "nameEn": "WAYLAY",
+      "role": "duelist",
+      "roleZh": "决斗",
+      "roleEn": "DUELIST",
+      "avatar": "assets/avatars/waylay.png",
+      "splash": "assets/splashes/waylay.webp",
+      "accent": [
+        "#482e61",
+        "#0f1923"
+      ],
+      "releaseDate": "2025-03-04",
+      "tags": [
+        "new"
+      ],
+      "description": "来自暹罗湾北岸的“幻棱”是一名拥有棱晶能力的源能者，可以将自己变幻成光，在战场上穿梭自如，通过棱光碎片将敌人击倒后迅速撤退到安全区。眨眼之间，胜负已分。"
+    },
+    {
+      "id": "sage",
+      "nameZh": "贤者",
+      "nameEn": "SAGE",
+      "role": "sentinel",
+      "roleZh": "哨卫",
+      "roleEn": "SENTINEL",
+      "avatar": "assets/avatars/sage.png",
+      "splash": "assets/splashes/sage.webp",
+      "accent": [
+        "#1f5148",
+        "#0f1923"
+      ],
+      "releaseDate": "1970-01-01",
+      "tags": [],
+      "description": "“贤者”是华夏文明的后代，她可以用超能力阻滞敌方攻势、为队友提供保护和治疗，甚至还能复活队友。有她在的地方，就如同是腥风血雨中的一处避风港。"
+    },
+    {
+      "id": "reyna",
+      "nameZh": "芮娜",
+      "nameEn": "REYNA",
+      "role": "duelist",
+      "roleZh": "决斗",
+      "roleEn": "DUELIST",
+      "avatar": "assets/avatars/reyna.png",
+      "splash": "assets/splashes/reyna.webp",
+      "accent": [
+        "#662d62",
+        "#0f1923"
+      ],
+      "releaseDate": "1970-01-01",
+      "tags": [],
+      "description": "“芮娜”的威名铸就于马德雷山脉。虽然初始技能有所限制，但她能在狭路相逢的决斗中变得越来越强，直至觉醒强大的超能力，这使得她的实战表现格外重要。"
+    },
+    {
+      "id": "omen",
+      "nameZh": "幽影",
+      "nameEn": "OMEN",
+      "role": "controller",
+      "roleZh": "控场",
+      "roleEn": "CONTROLLER",
+      "avatar": "assets/avatars/omen.png",
+      "splash": "assets/splashes/omen.webp",
+      "accent": [
+        "#433178",
+        "#0f1923"
+      ],
+      "releaseDate": "1970-01-01",
+      "tags": [],
+      "description": "“幽影”是暗影中的狩猎者，关于他的过去只有一段模糊的记忆。他能传送到战场的任意位置，还能剥夺敌人的视野与理智，使其陷入草木皆兵的境地。"
+    },
+    {
+      "id": "jett",
+      "nameZh": "捷风",
+      "nameEn": "JETT",
+      "role": "duelist",
+      "roleZh": "决斗",
+      "roleEn": "DUELIST",
+      "avatar": "assets/avatars/jett.png",
+      "splash": "assets/splashes/jett.webp",
+      "accent": [
+        "#25607a",
+        "#0f1923"
+      ],
+      "releaseDate": "1970-01-01",
+      "tags": [],
+      "description": "“捷风”是新罗人的后代，她灵活机动的战斗风格使她能够采取比常人更激进和冒险的策略。她可以在战场上肆意纵横，将敌人逐个击破，或是把他们打个措手不及。"
+    }
+  ]
+}
