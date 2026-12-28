@@ -77,9 +77,10 @@ class HelpSheet extends ConsumerWidget {
                 description: '转盘旋转后停在指针处的特工即为本局结果。',
                 ready: true,
               ),
-              const _ModeLine(
+              _ModeLine(
                 mode: PickMode.triple,
-                description: '三个卡位依次闪现候选，逐级淘汰后锁定最后一位。',
+                description: '三个卡位依次闪现候选，前两位淘汰，最后一位锁定本局特工。',
+                ready: true,
               ),
               const _ModeLine(
                 mode: PickMode.dice,

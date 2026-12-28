@@ -7,6 +7,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:valorant_agent_picker_mobile/main.dart';
 import 'package:valorant_agent_picker_mobile/models/pick_mode.dart';
 import 'package:valorant_agent_picker_mobile/providers/app_providers.dart';
+import 'package:valorant_agent_picker_mobile/providers/pick_provider.dart';
 import 'package:valorant_agent_picker_mobile/providers/session_provider.dart';
 import 'package:valorant_agent_picker_mobile/providers/ui_providers.dart';
 import 'package:valorant_agent_picker_mobile/ui/widgets/vap_icon.dart';
@@ -134,9 +135,36 @@ void main() {
   testWidgets('未实现的模式显示占位', (tester) async {
     final container = await pump(tester);
 
+    container.read(sessionProvider.notifier).setMode(PickMode.dice);
+    await tester.pump();
+
+    expect(find.text('「摇骰选人」即将支持'), findsOneWidget);
+  });
+
+  testWidgets('三连锁定：动画跑完后只锁定最后一位', (tester) async {
+    final container = await pump(tester);
     container.read(sessionProvider.notifier).setMode(PickMode.triple);
     await tester.pump();
 
-    expect(find.text('「三连锁定」即将支持'), findsOneWidget);
+    expect(find.text('等待候选'), findsNWidgets(3));
+
+    await tester.tap(find.text('开始三连'));
+    await tester.pump();
+
+    // 推进时间直到动画结束（最多 8 秒）
+    for (var i = 0; i < 80 && container.read(pickProvider).busy; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    await tester.pumpAndSettle();
+    // 立绘资源不存在：让加载失败的回调在组件仍挂载时落地
+    await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 80)));
+    await tester.pumpAndSettle();
+
+    final session = container.read(sessionProvider);
+    expect(session.usedIds, hasLength(1));
+    expect(session.history, hasLength(1));
+    expect(session.history.single.mode, PickMode.triple);
+    expect(session.lastPickId, session.usedIds.single);
+    expect(find.text('LOCKED'), findsOneWidget);
   });
 }

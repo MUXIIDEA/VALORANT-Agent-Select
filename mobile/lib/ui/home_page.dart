@@ -16,6 +16,7 @@ import 'sheets/pool_sheet.dart';
 import 'sheets/settings_sheet.dart';
 import 'stages/spin_wheel.dart';
 import 'stages/stage_placeholder.dart';
+import 'stages/triple_lock.dart';
 import 'widgets/toast_stack.dart';
 
 /// 主界面。
@@ -130,6 +131,7 @@ class _Stage extends ConsumerWidget {
       ),
       child: switch (mode) {
         PickMode.spin => const SpinWheel(),
+        PickMode.triple => const TripleLock(),
         _ => StagePlaceholder(mode: mode),
       },
     );

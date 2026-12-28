@@ -28,7 +28,7 @@ class StagePlaceholder extends StatelessWidget {
           ),
           const SizedBox(height: 6),
           const Text(
-            '当前版本先提供「旋转选人」',
+            '当前版本已支持「旋转选人」「三连锁定」',
             style: TextStyle(color: VapColors.text3, fontSize: 12, letterSpacing: 1),
           ),
         ],
