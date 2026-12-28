@@ -22,8 +22,6 @@ dependencies:
   audioplayers: ^6.8.1
   # 屏幕常亮
   wakelock_plus: ^1.8.2
-  # 摇一摇抽人（默认关闭）
-  sensors_plus: ^7.1.1
   flutter_svg: ^2.6.0
 
 dev_dependencies:

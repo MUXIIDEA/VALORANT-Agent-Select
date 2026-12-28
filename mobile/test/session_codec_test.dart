@@ -115,7 +115,6 @@ void main() {
       expect(settings.animLevel.wire, 'reduced');
       expect(settings.animScale, 0.5);
       expect(settings.haptics, isTrue);
-      expect(settings.shakeToPick, isFalse);
     });
   });
 }

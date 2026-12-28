@@ -26,7 +26,6 @@ class AppSettings {
     this.volume = 0.7,
     this.animLevel = AnimLevel.full,
     this.haptics = true,
-    this.shakeToPick = false,
     this.keepScreenOn = true,
   });
 
@@ -36,9 +35,6 @@ class AppSettings {
 
   /// 触觉反馈（手机端新增）。
   final bool haptics;
-
-  /// 摇一摇抽人（手机端新增，默认关闭防误触）。
-  final bool shakeToPick;
 
   /// 屏幕常亮（手机端新增）。
   final bool keepScreenOn;
@@ -51,7 +47,6 @@ class AppSettings {
     double? volume,
     AnimLevel? animLevel,
     bool? haptics,
-    bool? shakeToPick,
     bool? keepScreenOn,
   }) {
     return AppSettings(
@@ -59,7 +54,6 @@ class AppSettings {
       volume: volume ?? this.volume,
       animLevel: animLevel ?? this.animLevel,
       haptics: haptics ?? this.haptics,
-      shakeToPick: shakeToPick ?? this.shakeToPick,
       keepScreenOn: keepScreenOn ?? this.keepScreenOn,
     );
   }
@@ -69,7 +63,6 @@ class AppSettings {
         'volume': volume,
         'animLevel': animLevel.wire,
         'haptics': haptics,
-        'shakeToPick': shakeToPick,
         'keepScreenOn': keepScreenOn,
       };
 
@@ -83,7 +76,6 @@ class AppSettings {
       volume: volumeRaw is num ? volumeRaw.toDouble().clamp(0.0, 1.0) : 0.7,
       animLevel: AnimLevel.fromWire(json['animLevel']),
       haptics: json['haptics'] is bool ? json['haptics'] as bool : true,
-      shakeToPick: json['shakeToPick'] == true,
       keepScreenOn: json['keepScreenOn'] is bool ? json['keepScreenOn'] as bool : true,
     );
   }

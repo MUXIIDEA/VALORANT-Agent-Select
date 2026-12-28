@@ -40,8 +40,6 @@ class SettingsNotifier extends Notifier<AppSettings> {
 
   void setHaptics(bool value) => update((s) => s.copyWith(haptics: value));
 
-  void setShakeToPick(bool value) => update((s) => s.copyWith(shakeToPick: value));
-
   void setKeepScreenOn(bool value) => update((s) => s.copyWith(keepScreenOn: value));
 }
 
