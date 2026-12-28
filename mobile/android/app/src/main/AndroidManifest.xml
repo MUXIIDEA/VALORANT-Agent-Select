@@ -1,6 +1,6 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <application
-        android:label="valorant_agent_picker_mobile"
+        android:label="VALORANT 选人器"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity
