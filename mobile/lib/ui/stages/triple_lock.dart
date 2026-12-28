@@ -170,6 +170,7 @@ class _TripleLockState extends ConsumerState<TripleLock> {
           ),
           const SizedBox(height: 14),
           _StartButton(
+            key: const ValueKey<String>('stage-start'),
             busy: busy,
             onTap: () => ref.read(pickProvider.notifier).trigger(PickSource.button),
           ),
@@ -460,7 +461,7 @@ class _Tag extends StatelessWidget {
 
 /// 舞台内开始按钮（与底部主按钮等效，方便单手在舞台区域操作）。
 class _StartButton extends StatelessWidget {
-  const _StartButton({required this.busy, required this.onTap});
+  const _StartButton({super.key, required this.busy, required this.onTap});
 
   final bool busy;
   final VoidCallback onTap;

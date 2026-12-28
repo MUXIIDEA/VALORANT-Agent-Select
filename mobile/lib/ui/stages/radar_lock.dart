@@ -385,6 +385,7 @@ class _RadarLockState extends ConsumerState<RadarLock>
           ),
           const SizedBox(height: 12),
           _RadarButton(
+            key: const ValueKey<String>('stage-start'),
             busy: busy,
             onTap: () => ref.read(pickProvider.notifier).trigger(PickSource.button),
           ),
@@ -395,7 +396,7 @@ class _RadarLockState extends ConsumerState<RadarLock>
 }
 
 class _RadarButton extends StatelessWidget {
-  const _RadarButton({required this.busy, required this.onTap});
+  const _RadarButton({super.key, required this.busy, required this.onTap});
 
   final bool busy;
   final VoidCallback onTap;

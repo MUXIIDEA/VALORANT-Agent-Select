@@ -82,9 +82,10 @@ class HelpSheet extends ConsumerWidget {
                 description: '三个卡位依次闪现候选，前两位淘汰，最后一位锁定本局特工。',
                 ready: true,
               ),
-              const _ModeLine(
+              _ModeLine(
                 mode: PickMode.dice,
-                description: '掷骰子决定点数，点数映射到本轮池中的特工。',
+                description: '骰子六个面都是可用特工的头像，多轴翻滚后正面停在哪位就是哪位。',
+                ready: true,
               ),
               _ModeLine(
                 mode: PickMode.flip,

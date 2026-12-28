@@ -15,9 +15,9 @@ import 'sheets/history_sheet.dart';
 import 'sheets/pool_sheet.dart';
 import 'sheets/settings_sheet.dart';
 import 'stages/card_flip.dart';
+import 'stages/dice_roll.dart';
 import 'stages/radar_lock.dart';
 import 'stages/spin_wheel.dart';
-import 'stages/stage_placeholder.dart';
 import 'stages/triple_lock.dart';
 import 'widgets/toast_stack.dart';
 
@@ -116,7 +116,7 @@ class _WideBody extends StatelessWidget {
   }
 }
 
-/// 舞台：按当前模式分发（M1b 仅实现旋转选人，其余为占位）。
+/// 舞台：按当前模式分发（五种模式均已实现）。
 class _Stage extends ConsumerWidget {
   const _Stage();
 
@@ -134,9 +134,9 @@ class _Stage extends ConsumerWidget {
       child: switch (mode) {
         PickMode.spin => const SpinWheel(),
         PickMode.triple => const TripleLock(),
-        PickMode.radar => const RadarLock(),
+        PickMode.dice => const DiceRoll(),
         PickMode.flip => const CardFlip(),
-        _ => StagePlaceholder(mode: mode),
+        PickMode.radar => const RadarLock(),
       },
     );
   }
