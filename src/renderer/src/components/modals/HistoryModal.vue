@@ -43,7 +43,7 @@ function formatTime(ts: number): string {
         <table v-else class="table">
           <thead>
             <tr>
-              <th>本轮局数</th>
+              <th>局数</th>
               <th>特工</th>
               <th>模式</th>
               <th>时间</th>
@@ -51,7 +51,7 @@ function formatTime(ts: number): string {
           </thead>
           <tbody>
             <tr v-for="(record, index) in records" :key="`${record.timestamp}-${index}`">
-              <td class="num">第 {{ String(record.round).padStart(2, '0') }} 局</td>
+              <td class="num">第 {{ String(records.length - index).padStart(2, '0') }} 局</td>
               <td>
                 <div class="agent">
                   <img
