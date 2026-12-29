@@ -1,6 +1,6 @@
 {
   "name": "valorant-agent-picker",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "VALORANT 直播特工随机选人器（Windows 桌面版）",
   "author": "local",
   "main": "out/main/index.js",
