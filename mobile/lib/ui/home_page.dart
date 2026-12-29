@@ -23,20 +23,22 @@ import 'widgets/toast_stack.dart';
 
 /// 主界面。
 ///
-/// 布局规则（与需求报告 §3.5 一致）：
-/// - 竖屏：模式栏 / 舞台 / 结果区 / 底部主按钮 上下分栏；
-/// - 横屏与平板（宽 ≥ 600dp 或 宽 > 高）：左舞台、右结果区与操作区。
+/// 布局规则：
+/// - 竖屏（含手机竖屏与竖屏平板）：模式栏 / 舞台 / 结果区 / 底部主按钮 上下分栏；
+/// - 横屏（手机与平板）：左舞台、右结果区与操作区；右侧按宽度自动选紧凑或完整模式。
 class HomePage extends ConsumerWidget {
   const HomePage({super.key});
 
-  /// 宽 ≥ 该值时按横屏布局（覆盖「竖屏平板」）。
-  static const double wideBreakpoint = 600;
+  /// 宽 ≥ 该值且为横屏时，结果区用完整字号与 contain 立绘（平板横屏）；
+  /// 低于该值的横屏（手机横屏）用紧凑模式。
+  static const double tabletWidth = 900;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final sheet = ref.watch(sheetProvider);
     final size = MediaQuery.sizeOf(context);
-    final wide = size.width >= wideBreakpoint || size.width > size.height;
+    // 只按「真横屏」判断左右分栏，避免竖屏平板（宽 ≥ 600 但宽 < 高）误走横屏布局
+    final wide = size.width > size.height;
 
     return PopScope(
       // 抽屉打开时，返回键只关抽屉，不退出应用
@@ -91,26 +93,29 @@ class _TallBody extends StatelessWidget {
   }
 }
 
-/// 横屏 / 平板：左舞台（55%）右结果区与操作区（45%）。
+/// 横屏 / 平板横屏：左舞台（55%）右结果区与操作区（45%）。
 ///
-/// 横屏右侧宽度窄、可用高度被底部按钮区压缩，结果区改用 compact 模式
-///（字号与内边距收紧、立绘 cover 铺满），避免立绘缩成细线、大字溢出。
+/// 右侧按宽度自动选择：
+/// - 手机横屏（宽 < 900）：compact 紧凑（字号收紧、立绘 cover 铺满），避免矮宽区立绘缩成细线；
+/// - 平板横屏（宽 ≥ 900）：完整模式（大字 + contain 立绘），空间充裕可完整展示。
 class _WideBody extends StatelessWidget {
   const _WideBody();
 
   @override
   Widget build(BuildContext context) {
+    final width = MediaQuery.sizeOf(context).width;
+    final compact = width < HomePage.tabletWidth;
     return Row(
       children: <Widget>[
         const Expanded(flex: 55, child: _Stage()),
         Container(width: 1, color: VapColors.line),
-        const Expanded(
+        Expanded(
           flex: 45,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: <Widget>[
-              Expanded(child: ResultPanel(compact: true)),
-              PrimaryActions(),
+              Expanded(child: ResultPanel(compact: compact)),
+              const PrimaryActions(),
             ],
           ),
         ),
