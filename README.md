@@ -2,7 +2,7 @@
 
 > Windows 桌面端《无畏契约》直播特工随机选人器：五种可视化随机玩法、轮次不重复、空格一键抽人、窗口置顶、离线可用。
 
-**下载安装包**：手机版 APK 见 [v1.0.1 Release](https://github.com/MUXIIDEA/VALORANT-Agent-Select/releases/tag/v1.0.1)（修复横屏看不到选中英雄、竖屏平板误判布局）；桌面版 exe 见 [v1.0.0 Release](https://github.com/MUXIIDEA/VALORANT-Agent-Select/releases/tag/v1.0.0)。
+**下载安装包**：[VALORANT Agent Select v1.0.1（Windows exe + Android APK 双端）](https://github.com/MUXIIDEA/VALORANT-Agent-Select/releases/tag/v1.0.1)——手机版修复横屏与平板布局、双端修复历史记录序号错乱。
 
 ---
 
