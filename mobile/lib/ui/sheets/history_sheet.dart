@@ -109,7 +109,7 @@ class HistorySheet extends ConsumerWidget {
                       SizedBox(
                         width: 64,
                         child: Text(
-                          '第 ${record.round.toString().padLeft(2, '0')} 局',
+                          '第 ${(records.length - index).toString().padLeft(2, '0')} 局',
                           style: const TextStyle(
                             color: VapColors.text2,
                             fontSize: 13,
