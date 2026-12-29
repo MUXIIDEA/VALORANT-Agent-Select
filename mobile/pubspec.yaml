@@ -2,7 +2,7 @@ name: valorant_agent_picker_mobile
 description: "VALORANT 直播特工随机选人器（手机版）"
 publish_to: 'none'
 
-version: 1.0.0+1
+version: 1.0.1+2
 
 environment:
   sdk: ^3.14.4
