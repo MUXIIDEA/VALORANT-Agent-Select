@@ -25,7 +25,7 @@ class ResultPanel extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: <Widget>[
-        Expanded(child: _Art(agent: agent)),
+        Expanded(child: _Art(agent: agent, compact: compact)),
         Padding(
           padding: EdgeInsets.symmetric(
             horizontal: compact ? 16 : 24,
@@ -45,10 +45,15 @@ class ResultPanel extends ConsumerWidget {
 }
 
 /// 立绘区：特工主题色渐变 + 棱晶碎片 + 立绘 + 底部压暗。
+///
+/// - 宽裕布局（compact=false，竖屏大屏 / 平板横屏）：立绘 `BoxFit.contain` 完整展示；
+/// - 紧凑布局（compact=true，手机横屏）：立绘改 `BoxFit.cover` 铺满立绘区，
+///   避免竖图在矮宽容器里被 contain 成一根细线。
 class _Art extends StatelessWidget {
-  const _Art({required this.agent});
+  const _Art({required this.agent, required this.compact});
 
   final Agent? agent;
+  final bool compact;
 
   @override
   Widget build(BuildContext context) {
@@ -72,14 +77,29 @@ class _Art extends StatelessWidget {
             LayoutBuilder(
               builder: (context, constraints) {
                 final dpr = MediaQuery.devicePixelRatioOf(context);
+                // 解码宽度上限始终按容器宽度，避免 30 张立绘全量解码占内存
+                final cacheWidth = (constraints.maxWidth * dpr).round();
+                if (compact) {
+                  // 手机横屏：立绘区矮而宽，contain 会让竖图缩成细线；
+                  // 改用 cover 铺满，裁切左右边缘，视觉饱满。
+                  return SizedBox.expand(
+                    child: Image.asset(
+                      agent!.splash,
+                      fit: BoxFit.cover,
+                      alignment: Alignment.topCenter,
+                      cacheWidth: cacheWidth,
+                      errorBuilder: (_, _, _) => const SizedBox.shrink(),
+                    ),
+                  );
+                }
+                // 竖屏 / 平板大屏：contain 完整展示全身立绘
                 return Align(
                   alignment: Alignment.topCenter,
                   child: Image.asset(
                     agent!.splash,
                     fit: BoxFit.contain,
                     height: constraints.maxHeight * 0.96,
-                    // 限制解码尺寸：30 张 1100px 立绘全量解码约 145 MB
-                    cacheWidth: (constraints.maxWidth * dpr).round(),
+                    cacheWidth: cacheWidth,
                     errorBuilder: (_, _, _) => const SizedBox.shrink(),
                   ),
                 );

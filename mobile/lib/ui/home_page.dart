@@ -92,6 +92,9 @@ class _TallBody extends StatelessWidget {
 }
 
 /// 横屏 / 平板：左舞台（55%）右结果区与操作区（45%）。
+///
+/// 横屏右侧宽度窄、可用高度被底部按钮区压缩，结果区改用 compact 模式
+///（字号与内边距收紧、立绘 cover 铺满），避免立绘缩成细线、大字溢出。
 class _WideBody extends StatelessWidget {
   const _WideBody();
 
@@ -106,7 +109,7 @@ class _WideBody extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: <Widget>[
-              Expanded(child: ResultPanel()),
+              Expanded(child: ResultPanel(compact: true)),
               PrimaryActions(),
             ],
           ),
