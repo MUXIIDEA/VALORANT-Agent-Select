@@ -1,8 +1,31 @@
-# VALORANT Agent Select · 无畏契约随机选角色
+<p align="center">
+  <img src="docs/assets/banner.svg" alt="VALORANT Agent Select" width="100%" />
+</p>
 
-> Windows 桌面端《无畏契约》直播特工随机选人器：五种可视化随机玩法、轮次不重复、空格一键抽人、窗口置顶、离线可用。
+<p align="center">
+  <strong>把「选人」本身，变成节目效果。</strong><br/>
+  《无畏契约》直播特工随机选人器 —— 五种可视化玩法、轮次不重复、空格一键抽人，桌面置顶 + 手机第二屏，离线可用。
+</p>
 
-**下载安装包**：[VALORANT Agent Select v1.0.1（Windows exe + Android APK 双端）](https://github.com/MUXIIDEA/VALORANT-Agent-Select/releases/tag/v1.0.1)——手机版修复横屏与平板布局、双端修复历史记录序号错乱。
+<p align="center">
+  <a href="https://github.com/MUXIIDEA/VALORANT-Agent-Select/releases"><img alt="Release" src="https://img.shields.io/github/v/release/MUXIIDEA/VALORANT-Agent-Select?style=flat-square&color=FF4655&label=Release" /></a>
+  <a href="https://github.com/MUXIIDEA/VALORANT-Agent-Select/stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/MUXIIDEA/VALORANT-Agent-Select?style=flat-square&color=FF4655" /></a>
+  <img alt="Electron" src="https://img.shields.io/badge/Electron-45-0F1923?style=flat-square&logo=electron&logoColor=white" />
+  <img alt="Vue 3" src="https://img.shields.io/badge/Vue-3-0F1923?style=flat-square&logo=vuedotjs&logoColor=4FC08D" />
+  <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-6-0F1923?style=flat-square&logo=typescript&logoColor=3178C6" />
+  <img alt="Flutter" src="https://img.shields.io/badge/Flutter-mobile-0F1923?style=flat-square&logo=flutter&logoColor=02569B" />
+  <img alt="Platform" src="https://img.shields.io/badge/Windows%20%7C%20Android-0F1923?style=flat-square" />
+</p>
+
+<p align="center">
+  <a href="https://github.com/MUXIIDEA/VALORANT-Agent-Select/releases/tag/v1.0.1"><strong>⬇ 下载 v1.0.1（Windows exe + Android APK 双端）</strong></a>
+  &nbsp;·&nbsp; <a href="#2-功能特性">功能特性</a>
+  &nbsp;·&nbsp; <a href="#5-快速开始">快速开始</a>
+  &nbsp;·&nbsp; <a href="#10-手机版flutterandroid">手机版</a>
+  &nbsp;·&nbsp; <a href="#9-常见问题">常见问题</a>
+</p>
+
+> 手机版修复横屏与平板布局、双端修复历史记录序号错乱（v1.0.1）。
 
 ---
 
